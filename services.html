@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Young Simba Industries</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #f39c12;
+            --accent: #2e86c1;
+            --dark: #154360;
+            --light: #ecf0f1;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .navbar-brand span {
+            color: var(--secondary);
+        }
+        
+        .nav-link {
+            color: var(--dark);
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary);
+        }
+        
+        .page-header {
+            background: linear-gradient(rgba(26, 82, 118, 0.8), rgba(26, 82, 118, 0.8)), url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 80px;
+            position: relative;
+        }
+        
+        .breadcrumb {
+            background: transparent;
+            margin-bottom: 0;
+        }
+        
+        .breadcrumb-item.active {
+            color: var(--secondary);
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e67e22;
+            border-color: #e67e22;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 15px auto;
+        }
+        
+        .services-hero {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .service-category {
+            padding: 80px 0;
+        }
+        
+        .service-category:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .process-section {
+            padding: 100px 0;
+            background: linear-gradient(rgba(26, 82, 118, 0.9), rgba(26, 82, 118, 0.9)), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .clients-section {
+            padding: 100px 0;
+        }
+        
+        .client-logo {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .client-logo:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+        
+        .cta-section {
+            padding: 100px 0;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+        }
+        
+        .contact-info {
+            background: var(--primary);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            height: 100%;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-right: 15px;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-links h5 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 1s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Young <span>Simba</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h1>Our Services</h1>
+                    <p class="lead">Comprehensive professional consulting and engineering solutions</p>
+                    <nav aria-label="breadcrumb" class="d-flex justify-content-center">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Services</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Intro -->
+    <section class="services-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title text-start">Expert Solutions for Your Business</h2>
+                    <p>Young Simba Industries provides comprehensive professional consulting and engineering services tailored to meet the unique needs of each client. Our team of experts combines technical knowledge with practical experience to deliver innovative solutions that drive success.</p>
+                    <p>With a focus on quality, integrity, and innovation, we strive to exceed client expectations and build long-term partnerships based on trust and results.</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Engineering Services" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consulting Services -->
+    <section class="service-category">
+        <div class="container">
+            <h2 class="section-title">Consulting Services</h2>
+            <p class="text-center mb-5">We offer strategic consulting services to help businesses navigate complex challenges and achieve their goals.</p>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3>Project Management</h3>
+                        <p>Our comprehensive project management services ensure that your projects are completed on time, within budget, and to the highest quality standards. We handle all aspects of project planning, execution, and delivery.</p>
+                        <ul>
+                            <li>Project planning and scheduling</li>
+                            <li>Resource allocation and management</li>
+                            <li>Risk assessment and mitigation</li>
+                            <li>Quality assurance and control</li>
+                            <li>Stakeholder communication</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>Change Management</h3>
+                        <p>We help organizations navigate through transitions smoothly and effectively. Our change management services minimize disruption and maximize adoption of new processes and systems.</p>
+                        <ul>
+                            <li>Change impact analysis</li>
+                            <li>Stakeholder engagement strategies</li>
+                            <li>Communication planning</li>
+                            <li>Training and development programs</li>
+                            <li>Resistance management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Services -->
+    <section class="service-category">
+        <div class="container">
+            <h2 class="section-title">Engineering Services</h2>
+            <p class="text-center mb-5">Our engineering expertise spans multiple disciplines, delivering innovative solutions to complex technical challenges.</p>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Electrical Engineering</h3>
+                        <p>Comprehensive electrical engineering services for industrial, commercial, and residential applications.</p>
+                        <ul>
+                            <li>Electrical system design and installation</li>
+                            <li>Power distribution systems</li>
+                            <li>Lighting system design</li>
+                            <li>Energy efficiency audits</li>
+                            <li>Maintenance and troubleshooting</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3>Electronic Engineering</h3>
+                        <p>Advanced electronic engineering solutions for control systems, communications, and automation.</p>
+                        <ul>
+                            <li>Control system design</li>
+                            <li>Instrumentation and measurement</li>
+                            <li>Embedded systems development</li>
+                            <li>Signal processing</li>
+                            <li>PCB design and prototyping</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Mechanical Engineering</h3>
+                        <p>Mechanical engineering services focused on design, analysis, and optimization of mechanical systems.</p>
+                        <ul>
+                            <li>Mechanical system design</li>
+                            <li>CAD modeling and drafting</li>
+                            <li>Thermodynamics and fluid mechanics</li>
+                            <li>Equipment specification</li>
+                            <li>Prototyping and testing</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-road"></i>
+                        </div>
+                        <h3>Civil Engineering</h3>
+                        <p>Civil engineering solutions for infrastructure development and construction projects.</p>
+                        <ul>
+                            <li>Structural design and analysis</li>
+                            <li>Site development planning</li>
+                            <li>Infrastructure design</li>
+                            <li>Construction supervision</li>
+                            <li>Material testing and quality control</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <h3>Earth Leakage Testing</h3>
+                        <p>Comprehensive electrical safety testing services to ensure compliance and prevent hazards.</p>
+                        <ul>
+                            <li>Earth leakage protection testing</li>
+                            <li>Electrical safety inspections</li>
+                            <li>Fault detection and diagnosis</li>
+                            <li>Compliance certification</li>
+                            <li>Preventive maintenance programs</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h3>Ergonomics Assessments</h3>
+                        <p>Future service: Human factors and ergonomics assessments to optimize workplace safety and efficiency.</p>
+                        <ul>
+                            <li>Workstation ergonomics evaluation</li>
+                            <li>Human-machine interaction analysis</li>
+                            <li>Safety and comfort optimization</li>
+                            <li>Product design ergonomics</li>
+                            <li>Workplace efficiency improvements</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mining Services -->
+    <section class="service-category">
+        <div class="container">
+            <h2 class="section-title">Mining Services & Supplies</h2>
+            <p class="text-center mb-5">Specialized services and supplies for the mining industry, ensuring safety, efficiency, and reliability.</p>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <h3>Mining Services</h3>
+                        <p>Comprehensive mining services tailored to the unique challenges of the mining industry.</p>
+                        <ul>
+                            <li>Mine equipment maintenance</li>
+                            <li>Operational efficiency consulting</li>
+                            <li>Safety system implementation</li>
+                            <li>Ventilation system design</li>
+                            <li>Mine planning and development</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Electrical Supplies</h3>
+                        <p>High-quality electrical supplies and components for industrial and mining applications.</p>
+                        <ul>
+                            <li>Circuit breakers and switchgear</li>
+                            <li>Cables and wiring systems</li>
+                            <li>Lighting solutions for hazardous areas</li>
+                            <li>Motor control equipment</li>
+                            <li>Power distribution components</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Process -->
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title text-white">Our Service Process</h2>
+            <p class="text-center text-white mb-5">We follow a structured approach to ensure successful project delivery and client satisfaction.</p>
+            
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h4 class="text-white">Consultation</h4>
+                        <p>We begin by understanding your needs, challenges, and objectives through detailed discussions.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h4 class="text-white">Planning</h4>
+                        <p>We develop a comprehensive project plan with clear timelines, milestones, and deliverables.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h4 class="text-white">Execution</h4>
+                        <p>Our team implements the solution with precision, maintaining quality standards throughout.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h4 class="text-white">Support</h4>
+                        <p>We provide ongoing support and maintenance to ensure long-term success and satisfaction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section class="clients-section">
+        <div class="container">
+            <h2 class="section-title">Our Valued Clients</h2>
+            <p class="text-center mb-5">We are proud to have worked with leading organizations across various industries.</p>
+            
+            <div class="row align-items-center">
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="client-logo">
+                        <i class="fas fa-building fa-3x"></i>
+                    </div>
+                    <h5 class="text-center">Anglo American</h5>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="client-logo">
+                        <i class="fas fa-industry fa-3x"></i>
+                    </div>
+                    <h5 class="text-center">Kumba Iron Ore</h5>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="client-logo">
+                        <i class="fas fa-city fa-3x"></i>
+                    </div>
+                    <h5 class="text-center">Local Municipalities</h5>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="client-logo">
+                        <i class="fas fa-hands-helping fa-3x"></i>
+                    </div>
+                    <h5 class="text-center">Community Projects</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2>Ready to Discuss Your Project?</h2>
+                    <p class="lead mb-4">Contact us today to learn how our services can benefit your organization.</p>
+                    <a href="index.html#contact" class="btn btn-light btn-lg">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h3 class="text-white mb-4">Young Simba Industries</h3>
+                    <p>Providing professional consulting and engineering services with a commitment to excellence, innovation, and community development.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Quick Links</h5>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="index.html#projects">Projects</a></li>
+                            <li><a href="index.html#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Services</h5>
+                        <ul>
+                            <li><a href="services.html">Consulting Services</a></li>
+                            <li><a href="services.html">Engineering Services</a></li>
+                            <li><a href="services.html">Mining Services</a></li>
+                            <li><a href="services.html">Electrical Supplies</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <div class="footer-links">
+                        <h5>Contact Info</h5>
+                        <ul>
+                            <li>13 Tinktinkle Street, Newtown</li>
+                            <li>Postmasburg, 8420</li>
+                            <li>+27 73 993 6024</li>
+                            <li>info@youngsimba.co.za</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p>&copy; 2023 Young Simba Industries (Pty) Ltd. All Rights Reserved.</p>
+                <p>Company Registration Number: 2016/437477/07 | B-BBEE Level 1 Contributor</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').style.padding = '10px 0';
+                document.querySelector('.navbar').style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                document.querySelector('.navbar').style.padding = '15px 0';
+                document.querySelector('.navbar').style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

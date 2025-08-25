@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Young Simba Industries | Professional Consulting & Engineering</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #f39c12;
+            --accent: #2e86c1;
+            --dark: #154360;
+            --light: #ecf0f1;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .navbar-brand span {
+            color: var(--secondary);
+        }
+        
+        .nav-link {
+            color: var(--dark);
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--secondary);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(26, 82, 118, 0.8), rgba(26, 82, 118, 0.8)), url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 100px;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e67e22;
+            border-color: #e67e22;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 15px auto;
+        }
+        
+        .about-section {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .values-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .values-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .values-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .services-section {
+            padding: 100px 0;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--secondary);
+        }
+        
+        .milestones-section {
+            padding: 100px 0;
+            background: linear-gradient(rgba(26, 82, 118, 0.9), rgba(26, 82, 118, 0.9)), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+        }
+        
+        .milestone-item {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .milestone-year {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .projects-section {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-content {
+            padding: 25px;
+        }
+        
+        .contact-section {
+            padding: 100px 0;
+        }
+        
+        .contact-info {
+            background: var(--primary);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            height: 100%;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-right: 15px;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-links h5 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 1s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Young <span>Simba</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="projects.html">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 animate-fadeIn">
+                    <h1>Professional Consulting & Engineering Services</h1>
+                    <p>Young Simba Industries delivers innovative engineering solutions and professional consulting services with a commitment to excellence, integrity, and sustainable development.</p>
+                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h2 class="section-title">About Our Company</h2>
+                    <p>Young Simba Industries (Pty) Ltd is a privately owned company based in the Tsantsabane and Gamagara Municipal areas with the aim to provide Professional Consulting and Engineering Services in the Northern Cape.</p>
+                    <p>The company was founded and established by Vincent Kenneth Witbooi in 2016 when he was still a student at Stellenbosch University with the aim to alleviate unemployment and poverty within his family & friends circles and broader to members of this community.</p>
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-primary p-3 rounded-circle me-3">
+                            <i class="fas fa-bolt text-white fa-2x"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-0">B-BBEE Level 1 Contributor</h4>
+                            <p class="mb-0">100% Youth Owned</p>
+                        </div>
+                    </div>
+                    <a href="about.html" class="btn btn-outline-primary">Learn More About Us</a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="values-card">
+                                <div class="values-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <h4>Accountability</h4>
+                                <p>We provide timely and efficient customer satisfaction and take responsibility for our workmanship.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="values-card">
+                                <div class="values-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h4>Integrity</h4>
+                                <p>We practice honest and uncompromising business services throughout our company.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="values-card">
+                                <div class="values-icon">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <h4>Innovation</h4>
+                                <p>We have the capacity to be creative and think outside the box for finding solutions.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="values-card">
+                                <div class="values-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h4>Pride</h4>
+                                <p>We complete all projects with confidence and passion throughout our service rendering.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="mb-4">
+                            <i class="fas fa-project-diagram fa-3x text-primary"></i>
+                        </div>
+                        <h3>Consulting Services</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-secondary me-2"></i> Project Management</li>
+                            <li class="mb-2"><i class="fas fa-check text-secondary me-2"></i> Change Management Services</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="mb-4">
+                            <i class="fas fa-cogs fa-3x text-primary"></i>
+                        </div>
+                        <h3>Engineering Services</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-secondary me-2"></i> Electrical & Electronic Engineering</li>
+                            <li class="mb-2"><i class="fas fa-check text-secondary me-2"></i> Mechanical Engineering</li>
+                            <li class="mb-2"><i class="fas fa-check text-secondary me-2"></i> Civil Engineering</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="mb-4">
+                            <i class="fas fa-hard-hat fa-3x text-primary"></i>
+                        </div>
+                        <h3>Mining Services</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-secondary me-2"></i> Mining and Electrical Supplies</li>
+                            <li class="mb-2"><i class="fas fa-check text-secondary me-2"></i> Earth Leakage Testing</li>
+                            <li class="mb-2"><i class="fas fa-check text-secondary me-2"></i> Future: Ergonomics Assessments</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Milestones Section -->
+    <section id="milestones" class="milestones-section">
+        <div class="container">
+            <h2 class="section-title text-white">Our Journey</h2>
+            <div class="row">
+                <div class="col-md-4 mb-5">
+                    <div class="milestone-item">
+                        <div class="milestone-year">2022</div>
+                        <h4>Fully Operational</h4>
+                        <p>The company became fully operational and secured a contract with Anglo American.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-5">
+                    <div class="milestone-item">
+                        <div class="milestone-year">2023</div>
+                        <h4>Growth & Development</h4>
+                        <p>Grew from 2 employees to 7 and provided post graduate work experience to 4 local engineering graduates.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-5">
+                    <div class="milestone-item">
+                        <div class="milestone-year">2024</div>
+                        <h4>Strategic Expansion</h4>
+                        <p>Forming meaningful partners and on track to add Ergonomics Associate Certification in 2025.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2 class="section-title">Recent Projects</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="project-card">
+                        <div class="project-content">
+                            <h3>Professional Consulting & Engineering</h3>
+                            <p class="text-primary">Sept 2022 - Feb 2024 | Anglo American Kumba Iron Ore</p>
+                            <ul>
+                                <li>In Cab Human Factors for Haul Trucks: Project Technical Support</li>
+                                <li>Real-Time Operator Behaviour Monitoring for LDV's</li>
+                                <li>Collaboration with Anglo Group Safety and OT</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="project-card">
+                        <div class="project-content">
+                            <h3>Mine Transportation</h3>
+                            <p class="text-primary">March 2023 - Feb 2024</p>
+                            <p>Provided transportation for Technology Projects graduates from SWOS hostel to Sishen Mine and Kolomela Mine using a full mine ready 14-seater GL Quantum.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="project-card">
+                        <div class="project-content">
+                            <h3>Earth Leakage Testing</h3>
+                            <p class="text-primary">June 2023 - Feb 2025 | Kolomela</p>
+                            <p>Electrical earth leakage testing of 225 Kolomela houses with a fault report for each house.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="project-card">
+                        <div class="project-content">
+                            <h3>Community Parks Electrification</h3>
+                            <p class="text-primary">Nov 2024 - Feb 2025 | Postmasburg</p>
+                            <p>Supply and connection of electricity at Postmasburg Community Parks to enhance community facilities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="row">
+                <div class="col-lg-8 mb-5 mb-lg-0">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <input type="text" class="form-control form-control-lg" placeholder="Your Name">
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <input type="email" class="form-control form-control-lg" placeholder="Your Email">
+                            </div>
+                            <div class="col-12 mb-4">
+                                <input type="text" class="form-control form-control-lg" placeholder="Subject">
+                            </div>
+                            <div class="col-12 mb-4">
+                                <textarea class="form-control form-control-lg" rows="5" placeholder="Your Message"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-lg-4">
+                    <div class="contact-info">
+                        <h3 class="text-white mb-4">Contact Information</h3>
+                        <div class="d-flex align-items-center mb-4">
+                            <i class="contact-icon fas fa-map-marker-alt"></i>
+                            <div>
+                                <p class="mb-0">13 Tinktinkle Street, Newtown</p>
+                                <p class="mb-0">Postmasburg, 8420</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-4">
+                            <i class="contact-icon fas fa-phone"></i>
+                            <div>
+                                <p class="mb-0">+27 73 993 6024</p>
+                                <p class="mb-0">+27 67 740 4061</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-4">
+                            <i class="contact-icon fas fa-envelope"></i>
+                            <div>
+                                <p class="mb-0">vincentwitbooi@live.com</p>
+                                <p class="mb-0">info@youngsimba.co.za</p>
+                            </div>
+                        </div>
+                        <div class="social-icons mt-4">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h3 class="text-white mb-4">Young Simba Industries</h3>
+                    <p>Providing professional consulting and engineering services with a commitment to excellence, innovation, and community development.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Quick Links</h5>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#projects">Projects</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Services</h5>
+                        <ul>
+                            <li><a href="#services">Consulting Services</a></li>
+                            <li><a href="#services">Engineering Services</a></li>
+                            <li><a href="#services">Mining Services</a></li>
+                            <li><a href="#services">Electrical Supplies</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <div class="footer-links">
+                        <h5>Contact Info</h5>
+                        <ul>
+                            <li>13 Tinktinkle Street, Newtown</li>
+                            <li>Postmasburg, 8420</li>
+                            <li>+27 73 993 6024</li>
+                            <li>info@youngsimba.co.za</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p>&copy; 2023 Young Simba Industries (Pty) Ltd. All Rights Reserved.</p>
+                <p>Company Registration Number: 2016/437477/07 | B-BBEE Level 1 Contributor</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').style.padding = '10px 0';
+                document.querySelector('.navbar').style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                document.querySelector('.navbar').style.padding = '15px 0';
+                document.querySelector('.navbar').style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

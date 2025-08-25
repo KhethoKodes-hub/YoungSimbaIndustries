@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects | Young Simba Industries</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #f39c12;
+            --accent: #2e86c1;
+            --dark: #154360;
+            --light: #ecf0f1;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .navbar-brand span {
+            color: var(--secondary);
+        }
+        
+        .nav-link {
+            color: var(--dark);
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary);
+        }
+        
+        .page-header {
+            background: linear-gradient(rgba(26, 82, 118, 0.8), rgba(26, 82, 118, 0.8)), url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 80px;
+            position: relative;
+        }
+        
+        .breadcrumb {
+            background: transparent;
+            margin-bottom: 0;
+        }
+        
+        .breadcrumb-item.active {
+            color: var(--secondary);
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e67e22;
+            border-color: #e67e22;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 15px auto;
+        }
+        
+        .projects-intro {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .projects-section {
+            padding: 80px 0;
+        }
+        
+        .projects-section:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            margin-bottom: 30px;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-img {
+            height: 250px;
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .project-img i {
+            font-size: 4rem;
+            color: var(--primary);
+        }
+        
+        .project-content {
+            padding: 25px;
+        }
+        
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .project-date {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .project-client {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .project-tag {
+            background: var(--light);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .stats-section {
+            padding: 100px 0;
+            background: linear-gradient(rgba(26, 82, 118, 0.9), rgba(26, 82, 118, 0.9)), url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .testimonials-section {
+            padding: 100px 0;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .testimonial-card:before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--light);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            line-height: 1;
+        }
+        
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .testimonial-avatar i {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .cta-section {
+            padding: 100px 0;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-links h5 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+        
+        /* Filter buttons */
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 20px;
+            margin: 5px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 1s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Young <span>Simba</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="projects.html">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h1>Our Projects</h1>
+                    <p class="lead">Showcasing our engineering excellence and successful collaborations</p>
+                    <nav aria-label="breadcrumb" class="d-flex justify-content-center">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Projects</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Intro -->
+    <section class="projects-intro">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title text-start">Engineering Excellence in Action</h2>
+                    <p>At Young Simba Industries, we take pride in delivering high-quality engineering and consulting solutions to our clients. Our portfolio showcases a diverse range of successful projects that demonstrate our technical expertise, innovation, and commitment to excellence.</p>
+                    <p>From mining industry collaborations to community development initiatives, each project represents our dedication to solving complex challenges and delivering measurable results.</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1566669437686-50c3c18c6c13?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Engineering Projects" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Filters -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="mining">Mining</button>
+                <button class="filter-btn" data-filter="consulting">Consulting</button>
+                <button class="filter-btn" data-filter="engineering">Engineering</button>
+                <button class="filter-btn" data-filter="community">Community</button>
+            </div>
+            
+            <div class="row" id="project-container">
+                <!-- Anglo American Projects -->
+                <div class="col-lg-6 mb-4" data-category="mining consulting">
+                    <div class="project-card">
+                        <div class="project-img">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-date">Sept 2022 - Feb 2024</span>
+                                <span class="project-client">Anglo American</span>
+                            </div>
+                            <h3>Professional Consulting & Engineering Services</h3>
+                            <p>Comprehensive consulting and engineering services for Kumba Iron Ore at Sishen and Kolomela mines, focusing on high potential incident initiatives.</p>
+                            <ul>
+                                <li>In Cab Human Factors for Haul Trucks: Project Technical Support</li>
+                                <li>Investigation of in-cab ergonomics and noise effects</li>
+                                <li>Real-Time Operator Behaviour Monitoring for LDV's</li>
+                                <li>Collaboration with Anglo Group Safety and OT</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span class="project-tag">Consulting</span>
+                                <span class="project-tag">Engineering</span>
+                                <span class="project-tag">Mining</span>
+                                <span class="project-tag">Safety</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mine Transportation -->
+                <div class="col-lg-6 mb-4" data-category="mining">
+                    <div class="project-card">
+                        <div class="project-img">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-date">March 2023 - Feb 2024</span>
+                                <span class="project-client">Kumba Iron Ore</span>
+                            </div>
+                            <h3>Mine Transportation Services</h3>
+                            <p>Provided reliable transportation services for Technology Projects graduates using a full mine-ready 14-seater GL Quantum.</p>
+                            <ul>
+                                <li>Daily transportation from SWOS hostel to Sishen Mine</li>
+                                <li>On-demand transportation to Kolomela Mine</li>
+                                <li>Mine-compliant vehicle maintenance and safety</li>
+                                <li>Strict adherence to mine safety protocols</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span class="project-tag">Transportation</span>
+                                <span class="project-tag">Mining</span>
+                                <span class="project-tag">Logistics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Earth Leakage Testing -->
+                <div class="col-lg-6 mb-4" data-category="engineering community">
+                    <div class="project-card">
+                        <div class="project-img">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-date">June 2023 - Feb 2025</span>
+                                <span class="project-client">Kolomela Community</span>
+                            </div>
+                            <h3>Earth Leakage Testing</h3>
+                            <p>Comprehensive electrical safety testing of residential properties in Kolomela to ensure resident safety and compliance with electrical standards.</p>
+                            <ul>
+                                <li>Electrical earth leakage testing of 225 houses</li>
+                                <li>Detailed fault report for each property</li>
+                                <li>Recommendations for electrical safety improvements</li>
+                                <li>Compliance verification with South African electrical standards</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span class="project-tag">Electrical</span>
+                                <span class="project-tag">Safety</span>
+                                <span class="project-tag">Testing</span>
+                                <span class="project-tag">Community</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Community Parks Electrification -->
+                <div class="col-lg-6 mb-4" data-category="engineering community">
+                    <div class="project-card">
+                        <div class="project-img">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-date">Nov 2024 - Feb 2025</span>
+                                <span class="project-client">Postmasburg Municipality</span>
+                            </div>
+                            <h3>Community Parks Electrification</h3>
+                            <p>Supply and connection of electricity at Postmasburg Community Parks to enhance community facilities and enable nighttime usage.</p>
+                            <ul>
+                                <li>Electrical infrastructure design for public spaces</li>
+                                <li>Safe installation of lighting and power systems</li>
+                                <li>Community-focused design approach</li>
+                                <li>Energy-efficient solutions implementation</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span class="project-tag">Electrical</span>
+                                <span class="project-tag">Community</span>
+                                <span class="project-tag">Infrastructure</span>
+                                <span class="project-tag">Public Works</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Future Project 1 -->
+                <div class="col-lg-6 mb-4" data-category="engineering consulting">
+                    <div class="project-card">
+                        <div class="project-img">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-date">2025 (Planned)</span>
+                                <span class="project-client">Multiple Clients</span>
+                            </div>
+                            <h3>Ergonomics & Human Factors Assessments</h3>
+                            <p>Future service offering focused on workplace ergonomics and human factors engineering to improve safety, comfort, and productivity.</p>
+                            <ul>
+                                <li>Workstation ergonomics evaluation and optimization</li>
+                                <li>Human-machine interaction analysis</li>
+                                <li>Safety and comfort optimization strategies</li>
+                                <li>Implementation guidance for ergonomic improvements</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span class="project-tag">Ergonomics</span>
+                                <span class="project-tag">Consulting</span>
+                                <span class="project-tag">Safety</span>
+                                <span class="project-tag">Future</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Future Project 2 -->
+                <div class="col-lg-6 mb-4" data-category="mining engineering">
+                    <div class="project-card">
+                        <div class="project-img">
+                            <i class="fas fa-satellite-dish"></i>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-date">2024 (Ongoing)</span>
+                                <span class="project-client">Mining Sector</span>
+                            </div>
+                            <h3>Mine Communication Systems Upgrade</h3>
+                            <p>Enhancing communication infrastructure within mining operations to improve safety and operational efficiency.</p>
+                            <ul>
+                                <li>Network infrastructure assessment and planning</li>
+                                <li>Signal boosting solutions for mining pits</li>
+                                <li>Integration with existing safety systems</li>
+                                <li>Training and implementation support</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span class="project-tag">Mining</span>
+                                <span class="project-tag">Communications</span>
+                                <span class="project-tag">Technology</span>
+                                <span class="project-tag">Infrastructure</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <h4>Projects Completed</h4>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <h4>Client Satisfaction</h4>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number">7</div>
+                        <h4>Team Members</h4>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <h4>Years of Excellence</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">Client Testimonials</h2>
+            <p class="text-center mb-5">What our clients say about working with Young Simba Industries</p>
+            
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"Young Simba Industries delivered exceptional engineering solutions for our mining operations. Their attention to detail and technical expertise significantly improved our safety systems."</p>
+                            <div class="testimonial-author">
+                                <div class="testimonial-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Mining Director</h5>
+                                    <small>Anglo American</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"The earth leakage testing project was conducted with professionalism and thoroughness. The detailed reports helped us address electrical safety issues in our community."</p>
+                            <div class="testimonial-author">
+                                <div class="testimonial-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Community Representative</h5>
+                                    <small>Kolomela</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"Their consulting services helped us navigate complex operational changes. The team's innovative approach and commitment to excellence were evident throughout the project."</p>
+                            <div class="testimonial-author">
+                                <div class="testimonial-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Operations Manager</h5>
+                                    <small>Kumba Iron Ore</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2>Have a Project in Mind?</h2>
+                    <p class="lead mb-4">Contact us to discuss how we can bring our engineering expertise to your next project.</p>
+                    <a href="index.html#contact" class="btn btn-light btn-lg">Start a Conversation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h3 class="text-white mb-4">Young Simba Industries</h3>
+                    <p>Providing professional consulting and engineering services with a commitment to excellence, innovation, and community development.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Quick Links</h5>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="projects.html">Projects</a></li>
+                            <li><a href="index.html#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Services</h5>
+                        <ul>
+                            <li><a href="services.html">Consulting Services</a></li>
+                            <li><a href="services.html">Engineering Services</a></li>
+                            <li><a href="services.html">Mining Services</a></li>
+                            <li><a href="services.html">Electrical Supplies</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <div class="footer-links">
+                        <h5>Contact Info</h5>
+                        <ul>
+                            <li>13 Tinktinkle Street, Newtown</li>
+                            <li>Postmasburg, 8420</li>
+                            <li>+27 73 993 6024</li>
+                            <li>info@youngsimba.co.za</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p>&copy; 2023 Young Simba Industries (Pty) Ltd. All Rights Reserved.</p>
+                <p>Company Registration Number: 2016/437477/07 | B-BBEE Level 1 Contributor</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').style.padding = '10px 0';
+                document.querySelector('.navbar').style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                document.querySelector('.navbar').style.padding = '15px 0';
+                document.querySelector('.navbar').style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+        
+        // Project filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projects = document.querySelectorAll('.project-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    projects.forEach(project => {
+                        const projectCategories = project.parentElement.getAttribute('data-category').split(' ');
+                        
+                        if (filterValue === 'all' || projectCategories.includes(filterValue)) {
+                            project.parentElement.style.display = 'block';
+                        } else {
+                            project.parentElement.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
